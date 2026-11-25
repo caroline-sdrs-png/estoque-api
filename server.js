@@ -1,61 +1,60 @@
-import dotenv from 'dotenv'
-dotenv.config();
+import dotenv from 'dotenv';
+dotenv.config ();
 
-
-import loggerMiddleware from './src/middleware/logger.js'
-import express from 'express';
+import {loggerMiddleware} from './src/middleware/index.js'
+import express, { json, urlencoded } from 'express';
 
 const app = express();
 const port = 3000;
 
-//Middeware formata o body para JSON
-app.use(express.json());
-//Para formatar os dados do formulário ()x-www-from-urlencoded()
-app.use(express.urlencoded({extended: true}));
+//middleware to formatar o body para json
+app.use(json());
+//para formatar os dados do formulário (x-www-form-uelencoded)
+app.use(urlencoded({extended: true }));
 
-app.use(loggerMiddleware);
+app.use(loggerMiddleware)
 
 app.get('/', function(req,res){
     res.status(200).json({
-        "status": "OK",
-        "codigo": "200",
-        "mensagem":'Bem Vindo!'
+        "status": "ok",
+        "codigo": 200,
+        "mensagem": `Bem vindo`
     })
 });
 
-app.post('/produtos', (req, res) => {
+app.post('/produtos',(req,res) => {
     let produto = req.body
-    //res.send(`O produto foi criado! Nome: ${produto.nome}, Valor: ${produto.preco}`)
+
+    //res.send(`o produto foi criado! Nome: ${produto.nome}, valor: ${produto.preco}`)
+    //res.send('o produto foi criado!')
     res.status(201).json({
-        "status": "Criado",
+        "status": "criado",
         "codigo": 201,
-        "mensagem": `O produto foi criado. Nome: ${produto.nome}, Valor: ${produto.preco}`
+        "mensagem": `o produto foi criado! Nome: ${produto.nome}, valor: ${produto.preco}`
     })
-});
+})
 
-
-app.put('/produtos/:id', (req,res) =>{
+app.put('/produtos/:id', (req,res) => {
     let id = req.params.id
     let produto = req.body
-    //res.send(`O produto ${id} foi alterado.`)
-     res.status(201).json({
-        "status": "Alterado",
-        "codigo": 200,
-        "mensagem": `O produto ${id} foi alterado! Nome: ${produto.nome}, Valor: ${produto.preco}`
-    })
-});
 
-app.delete('/produtos/:id', (req,res) =>{
+    res.status(200).json({
+        "status": "alterado",
+        "codigo": 200,
+        "mensagem":`o produto ${id} foi alterado!`
+    })
+
+})
+
+app.delete('/produtos/:id', (req,res) => {
     let id = req.params.id
-     //res.send(`O produto ${id} foi excluído.`)
-    res.status(201).json({
-        "status": "Deletado",
+    res.status(200).json({
+        "status": "deletado",
         "codigo": 200,
-        "mensagem": `O produto ${id}foi removido.`
+        "mensagem":`o produto ${id} foi removido`
     })
-});
+})
 
-app.listen(port, function(){
-    console.log(`Servidor rodando na porta` + port)
-});
-
+app.listen(port, function (){
+    console.log('servidor rodando na porta' + port)
+})

@@ -1,17 +1,17 @@
 {
   "name": "estoque-api",
   "version": "1.0.0",
-  "description": "Projeto simples de controle de estoque.",
-  "homepage": "https://github.com/caroline-sdrs-png/estoque-api#readme",
+  "description": "Projeto simples de controle de estoque",
+  "homepage": "https://github.com/welligtonjunior-dev/estoque-api#readme",
   "bugs": {
-    "url": "https://github.com/caroline-sdrs-png/estoque-api/issues"
+    "url": "https://github.com/welligtonjunior-dev/estoque-api/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/caroline-sdrs-png/estoque-api.git"
+    "url": "git+https://github.com/welligtonjunior-dev/estoque-api.git"
   },
   "license": "ISC",
-  "author": "caroline-sd_rs@hotmail.com",
+  "author": "welligtonjunior12345@gmail.com",
   "type": "module",
   "main": "index.js",
   "scripts": {
@@ -21,9 +21,11 @@
   },
   "dependencies": {
     "dotenv": "^18.0.10",
-    "express": "^5.3.0"
+    "express": "^5.3.0",
+    "knex": "^3.3.0",
+    "mysql2": "^3.24.6"
   },
   "devDependencies": {
-    "nodemon": "^3.1.14"
+    "nodemon": "^3.1.11"
   }
 }
