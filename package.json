@@ -2,21 +2,22 @@
   "name": "estoque-api",
   "version": "1.0.0",
   "description": "Projeto simples de controle de estoque",
-  "homepage": "https://github.com/welligtonjunior-dev/estoque-api#readme",
+  "homepage": "https://github.com/douglaspinheiro-dev/estoque-api#readme",
   "bugs": {
-    "url": "https://github.com/welligtonjunior-dev/estoque-api/issues"
+    "url": "https://github.com/douglaspinheiro-dev/estoque-api/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/welligtonjunior-dev/estoque-api.git"
+    "url": "git+https://github.com/douglaspinheiro-dev/estoque-api.git"
   },
   "license": "ISC",
-  "author": "welligtonjunior12345@gmail.com",
+  "author": "contato@douglaspinheiro.com",
   "type": "module",
   "main": "index.js",
   "scripts": {
-    "dev": "nodemon server.js",
-    "start": "node server.js",
+    "dev": "nodemon index.js",
+    "start": "node index.js",
+    "migrate": "knex migrate:latest --knexfile src/knexfile.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "dependencies": {
